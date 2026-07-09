@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e7ded7;
+  --foreground: #003862;
+  --color-text: #011c2b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-text: var(--color-text);
+  --font-poppins: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+h1,
+h2,
+p {
+  font-family: var(--font-poppins);
+}
+
+.body-wrap {
+  @apply flex flex-col items-center max-w-237.5 bg-background m-auto;
+}
+
+.main-wrap {
+  @apply w-75 flex flex-col;
+}
+
+.hero-wrap {
+  @apply relative;
+}
+
+.hero__img-frame {
+  @apply h-77 overflow-hidden;
+}
+
+.hero__banner-wrap {
+  @apply flex flex-row w-full justify-between absolute px-4 pt-4 top-0 left-0;
+}
+
+.banner__close-btn {
+  @apply size-12 flex flex-col items-center justify-center rounded-full cursor-pointer;
+
+  &:hover {
+    @apply bg-[#EBE3DD]/25;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.label-wrap {
+  @apply absolute -bottom-6 right-2;
+}
+
+.label__icon {
+  @apply relative w-fit;
+}
+
+.label__txt {
+  @apply text-xs text-center w-30 absolute top-1/2 left-1/2 -translate-1/2;
+}
+
+.form-wrap {
+  @apply flex flex-col items-center justify-center px-7 my-6 gap-4;
+}
+
+.form__header {
+  @apply flex flex-col w-full;
+}
+
+.form__headline {
+  @apply text-[26px] font-semibold text-center;
+}
+
+.form__copy {
+  @apply text-center font-light text-sm;
+}
+
+.form__input-wrap {
+  @apply w-full flex flex-col gap-2;
+}
+
+.form__dismiss-btn {
+  @apply py-2 cursor-pointer;
+}
+
+.form__dismiss-txt {
+  @apply font-light opacity-75 hover:opacity-100;
+}
+
+@layer components {
+  .form__form-comp {
+    @apply bg-[#EBE3DD] w-full h-11 flex items-center rounded-full border border-text/50;
+
+    & > .form__input {
+      @apply w-full h-full px-4 rounded-full;
+    }
+  }
+
+  .form__cta-btn {
+    @apply bg-foreground rounded-full cursor-pointer relative w-full py-2.5;
+    &:hover {
+      @apply saturate-125 brightness-115;
+    }
+
+    & > .form__cta-txt {
+      @apply text-[#FEFAF4] font-semibold;
+    }
+
+    & > .star-icon {
+      @apply absolute top-0 right-0;
+    }
+  }
+}
+
+@media (min-width: theme("screens.lg")) {
+  .main-wrap {
+    @apply w-full flex-row;
+  }
 }

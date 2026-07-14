@@ -1,20 +1,21 @@
-import Image from "next/image";
+import type { MouseEventHandler } from "react";
+import StarVector from "../animation/StarVector";
 
 type ButtonProps = {
   cta: string;
+  type?: "button" | "submit" | "reset";
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
-const Button = ({ cta }: ButtonProps) => {
+const Button = ({ cta, type = "button", onClick }: ButtonProps) => {
   return (
-    <button className="form__cta-btn">
+    <button
+      type={type}
+      onClick={onClick}
+      className="form__cta-btn btn-hover__transition"
+    >
+      <StarVector className="size-7.5" />
       <p className="form__cta-txt">{cta}</p>
-      <Image
-        src={"/icons/star-icon.svg"}
-        alt=""
-        width={30}
-        height={31}
-        className="star-icon"
-      />
     </button>
   );
 };
